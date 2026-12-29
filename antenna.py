@@ -8,7 +8,7 @@ A = 'https://www.aitendo.com/product/'
 def cov(L, C):  # 端の周波数[kHz]。配線の余分を10pF、バリコンの最小を最大の6%と仮定
     f = lambda c: 1 / (2 * math.pi * math.sqrt(L * 1e-6 * c * 1e-12)) / 1e3; return f(C + 10), f(10 + .06 * C)
 # 型番, URL, 税込円, 棒, 主巻線µH(下限,上限), 使う巻線, 巻数, ひとこと
-ON = [('SL-50GT', 'https://www.rpe-parts.co.jp/view/item/000000002199', 785, 'φ8×50mm', (310, 350), '接続図で確認', None, 'RPEパーツ（あさひ通信製）。330±20µH、260pF用と明記。<b>条件がぴったり</b>'),
+ON = [('SL-50GT', 'https://www.rpe-parts.co.jp/view/item/000000002199', 785, 'φ8×50mm', (310, 350), '1次（接続図で確認）', 0, 'RPEパーツ（あさひ通信製）。ストレートラジオ用で、330±20µH、260pF用と明記。<b>条件がぴったり</b>。リード線に色分けがないという報告あり'),
  ('BT340DA', A + '20090', 324, '3×8×50mm', (340, 340), 'T1（82回）', 82, '薄いので基板に載せやすい'),
  ('BT360CA', A + '13671', 324, 'φ8×50mm', (350, 370), 'T1（90回）', 90, '260pFが適合と明記'),
  ('BT330BA', A + '17618', 324, '4×8×50mm', (250, 330), '1つだけ', None, '巻線が1つなので迷わない。コイルを棒の中央に置いて使う'),
@@ -27,7 +27,7 @@ def rows(l, C, div):
     o = ''
     for n, u, y, s, (a, b), w, t, m in l:
         want = min(max(a, 330 if C == 260 else 560), b); lo, hi = cov(want, C)
-        o += (f'<tr><td><a href="{u}"><b>{n}</b></a></td><td>{y}円</td><td>{s}</td><td>{a if a == b else f"{a}〜{b}"}µH</td><td>{w}</td><td><b>{round(t / div) if t else "6"}回</b>{"" if t else "から試す"}</td>'
+        o += (f'<tr><td><a href="{u}"><b>{n}</b></a></td><td>{y}円</td><td>{s}</td><td>{a if a == b else f"{a}〜{b}"}µH</td><td>{w}</td><td>{"まず付属の2次巻線" if t == 0 else f"<b>{round(t / div)}回</b>" if t else "<b>6回</b>から試す"}</td>'
               f'<td>{round(lo, -1):.0f}〜{round(hi, -1):.0f}kHz</td><td>{m}</td></tr>')
     return ('<div class="scroll"><table class="pick"><tr><th>型番</th><th>税込</th><th>棒</th><th>主巻線</th><th>使う巻線</th><th>自分で巻く</th><th>受信範囲の目安</th><th>ひとこと</th></tr>' + o + '</table></div>')
 bars = ''.join(f'<div class="bar"><span>{t}</span><i><b style="width:{S(n)["gain"] / S(12)["gain"] * 100:.0f}%"></b></i><em>{S(n)["gain"] / S(12)["gain"] * 100:.0f}%</em></div>' for n, t in ((12, '70回に6回（1/12）'), (6, '1/6'), (3.5, '70回に20回（1/3.5）'), (2, '82回に40回（約1/2）')))
@@ -38,7 +38,7 @@ html = f'''<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>AM�
 .pick{{min-width:940px}}.pick td:nth-child(-n+4),.pick td:nth-child(6),.pick td:nth-child(7){{white-space:nowrap}}.tool{{border:1px solid var(--line);padding:18px;margin:14px 0}}.tool input[type=range]{{width:100%;accent-color:var(--acc)}}.tool label{{margin-right:18px}}.tool svg{{display:block;width:100%;height:auto;margin-top:8px}}.tool text{{fill:var(--ink);font-size:13px}}@media(max-width:640px){{.tool text{{font-size:21px}}}}#msg{{font-weight:700;margin:8px 0 0}}</style></head><body>
 <header><h1>バーアンテナの選び方</h1><p><a href="index.html">3石AMラジオ</a>に使えるアンテナを、買える品から選びました。260pFのポリバリコンなら、<b>330〜380µH</b>の巻線が付いたものを使います。</p></header><main>
 <h2>迷ったらこの3つ</h2>
-<ul><li><b>基板に載せる</b>：<a href="{ON[0][1]}">SL-50GT</a>（RPEパーツ、785円）。330µH、260pF用、φ8×50mmで、このラジオの条件と全部合います。</li>
+<ul><li><b>基板に載せる</b>：<a href="{ON[0][1]}">SL-50GT</a>（RPEパーツ、785円）。330µH、260pF用、φ8×50mmで、このラジオの条件と全部合います。トランジスタへ渡す2次巻線も付いているので、まず巻き足さずに試せます。</li>
 <li><b>aitendoでそろえる</b>：<a href="{ON[1][1]}">BT340DA</a>（324円）。基板の枠に収まります。</li>
 <li><b>電波が弱い</b>：<a href="{OFF[1][1]}">BT330DD</a>（385円）。棒が太く長いほど電波を多く拾えます。基板の外に置きます。</li></ul>
 <h2>受信範囲を確かめる</h2>
@@ -47,13 +47,13 @@ html = f'''<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>AM�
 <p>配線などの余分な容量を10pF、ポリバリコンの最小容量を最大の6%と仮定した目安です。端の局が入らないときは、コイルを棒の中央へ寄せると低い側に、端へ寄せると高い側に動きます。</p>
 <h2>基板に載る大きさ</h2><p>基板の枠は50×8mmです。どれも260pFのポリバリコンと組みます。</p>{rows(ON, 260, 12)}
 <h2>外に置く、大きめのアンテナ</h2><p>線でつないで基板の外に出します。ACアダプターから離しやすいのも利点です。</p>{rows(OFF, 260, 12)}
-<h2>小さい巻線は、自分で巻く</h2>
-<div class="two"><section><p>このラジオは、主巻線のほかに、トランジスタQ1へ渡す<b>小さい巻線</b>を使います。主巻線の<b>1/12くらいの回数</b>がちょうどよく、70回なら6回です。</p><p>aitendoの品の多くには、20〜40回の2つ目の巻線が最初から付いています。これは<b>このラジオには多すぎます</b>。Q1が電波のエネルギーを取りすぎて、感度が落ち、隣の局も混ざりやすくなります。</p></section>
+<h2>小さい巻線を自分で巻く場合</h2>
+<div class="two"><section><p>このラジオは、主巻線のほかに、トランジスタQ1へ渡す<b>小さい巻線</b>を使います。主巻線の<b>1/12くらいの回数</b>がちょうどよく、70回なら6回です。</p><p>aitendoの品の多くには、20〜40回の2つ目の巻線が最初から付いています。これは<b>このラジオには多すぎます</b>。Q1が電波のエネルギーを取りすぎて、感度が落ち、隣の局も混ざりやすくなります。</p><p>SL-50GTのような<b>ストレートラジオ用</b>のアンテナには、トランジスタにつなぐ2次巻線が最初から付いています（<a href="http://www5a.biglobe.ne.jp/~toyoyasu/Radio_2tr2.htm">使用例</a>）。まずそれをS1とS2につなぎ、感度が低い、局が混ざるときだけ巻き足しを試します。</p></section>
 <section><h3>小さい巻線の回数と感度</h3>{bars}<p>954kHzでの計算値。1/12のときを100%としています。</p></section></div>
 <p>選べる周波数の幅も変わります。1/12なら約{wid[12]:.0f}kHzですが、1/6で約{wid[6]:.0f}kHz、1/3.5では100kHzを超えます。AM放送は9kHz刻みなので、幅が狭いほど局を分けやすくなります。</p>
 <h2>つなぎ方</h2>
 <ol><li>テスターで抵抗を測り、主巻線（抵抗が大きいほう）の両端を見つける。3本線の品は、共通の線が真ん中にある。色と巻線の対応は商品ページで確かめる。</li>
-<li>主巻線の両端を、基板の<b>HOT</b>と<b>G</b>につなぐ。</li><li>最初から付いている小さい巻線は<b>使わない</b>。線の先を絶縁し、どこにもつながない。3本線なら余る1本だけを絶縁する。</li>
+<li>主巻線の両端を、基板の<b>HOT</b>と<b>G</b>につなぐ。</li><li>aitendoの品では、最初から付いている小さい巻線は<b>使わない</b>。線の先を絶縁し、どこにもつながない。3本線なら余る1本だけを絶縁する。</li>
 <li>主巻線のすぐ隣に、細い被覆線を表の回数だけ巻き、<b>S1</b>と<b>S2</b>につなぐ。向きはどちらでもよい。</li><li>低い局が入るかを確かめながらコイルを動かし、決まったらテープで留める。</li></ol>
 <p>ブレッドボードでは、HOT・Gが e30・e27、S1・S2が e26・e28 です。アンテナの線は細いリッツ線が多いので、切れないよう先に固定してからはんだ付けします。</p>
 <h2>ポリバリコンが160pFなら</h2>
