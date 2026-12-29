@@ -3,6 +3,7 @@
 2SC1815を3個使い、普通のイヤホンで聞くAMラジオです。ノイズの多い**スイッチング式ACアダプター**で動かすことを目標に、電源の入口を設計しました。
 
 - 解説（回路図、配線図、部品表、確認手順）: https://yomei-o.github.io/transistor-am-radio/
+- バーアンテナの選び方: https://yomei-o.github.io/transistor-am-radio/antenna.html
 - ずんだもんの原理解説: https://yomei-o.github.io/transistor-am-radio/zunda.html
 - 80×50mm基板のデータ: [pcb/radio](pcb/radio)（`radio_seeed_gerber.zip` が製造用）
 
@@ -28,6 +29,8 @@ python breadboard.py                      # ブレッドボード配線図（回
 (cd pcb && sh build.sh)                        # pcb/ で実行。KiCad 10 と Freerouting が必要（環境変数は中のコメント）
 python build.py                           # docs/index.html
 python zunda.py                           # docs/zunda.html
+python sim/sim_antenna.py <ngspice_con>   # sim/antenna.json
+python antenna.py                         # docs/antenna.html
 ```
 
 結線の元データは `circuit.py` です。基板とブレッドボードは、これと一致しないとエラーになります。
