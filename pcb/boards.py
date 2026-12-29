@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from circuit import PARTS, PIN
 FP = {
     'DCJACK': ('Connector_BarrelJack', 'BarrelJack_Horizontal'),
-    'AJACK': ('Connector_Audio', 'Jack_3.5mm_CUI_SJ1-3523N_Horizontal'),
+    'AJACK': ('Connector_Audio', 'Jack_3.5mm_CUI_SJ1-3523N_Horizontal'),   # mkpcb.py が PJ-307 用の穴に直す
     'R': ('Resistor_THT', 'R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal'),
     'CD': ('Capacitor_THT', 'C_Disc_D5.0mm_W2.5mm_P5.00mm'),
     'CP63': ('Capacitor_THT', 'CP_Radial_D6.3mm_P2.50mm'),

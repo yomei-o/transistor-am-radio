@@ -9,7 +9,7 @@ C3,470µF 25V,1,CP_Radial_D10.0mm_P5.00mm
 C5,220µF 25V,1,CP_Radial_D8.0mm_P3.50mm
 EARTH,アース,1,PinHeader_1x01_P2.54mm_Vertical
 J1,DC 9-12V,1,BarrelJack_Horizontal
-J2,イヤホン,1,Jack_3.5mm_CUI_SJ1-3523N_Horizontal
+J2,3.5mmジャック PJ-307（5ピン）,1,Jack_3.5mm_CUI_SJ1-3523N_Horizontal（PJ-307用に穴を拡大）
 "L1, L2",4.7mH,2,L_Radial_D10.0mm_P5.00mm_Fastron_07P
 "Q3, Q2, Q1",2SC1815,3,TO-92_Inline_Wide
 R1,330Ω,1,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal

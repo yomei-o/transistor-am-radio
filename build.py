@@ -64,6 +64,6 @@ html = f'''<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>3�
 <p>製造データは<a href="https://github.com/yomei-o/transistor-am-radio/tree/main/pcb/radio">リポジトリの pcb/radio</a>にあります。</p>
 <div class="scroll"><img src="pcb_preview.png" alt="基板の表と裏の銅箔"></div>
 <h2>部品表</h2>
-<table><tr><th>種類</th><th>値</th><th>数</th><th>記号</th></tr>{buy}<tr><td>バーアンテナ</td><td><b>約330µH</b></td><td>1</td><td>6回巻きを足す</td></tr><tr><td>ポリバリコン</td><td><b>260pF前後</b></td><td>1</td><td>VC1</td></tr><tr><td>ジャック</td><td><b>DC、3.5mmステレオ</b></td><td>各1</td><td>J1、J2</td></tr></table>
+<table><tr><th>種類</th><th>値</th><th>数</th><th>記号</th></tr>{buy}<tr><td>バーアンテナ</td><td><b>約330µH</b></td><td>1</td><td>6回巻きを足す</td></tr><tr><td>ポリバリコン</td><td><b>260pF前後</b></td><td>1</td><td>VC1</td></tr><tr><td>ジャック</td><td><b>DC（センタープラス）</b></td><td>1</td><td>J1</td></tr><tr><td>3.5mmジャック</td><td><b>PJ-307（5ピン）</b></td><td>1</td><td>J2</td></tr></table>
 </main></body></html>'''
 open('docs/index.html', 'w', encoding='utf8', newline='\n').write(html); print('docs/index.html', len(html))
