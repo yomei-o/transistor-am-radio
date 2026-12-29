@@ -1,0 +1,23 @@
+﻿記号,値・型番,数,フットプリント
+ANT,バーアンテナ,1,PinHeader_1x04_P2.54mm_Vertical
+C1,1µF 50V,1,C_Disc_D5.0mm_W2.5mm_P5.00mm
+"C10, C9",2.2nF,2,C_Disc_D5.0mm_W2.5mm_P5.00mm
+"C11, C8",100µF 16V,2,CP_Radial_D6.3mm_P2.50mm
+C12,10nF 50V,1,C_Disc_D5.0mm_W2.5mm_P5.00mm
+"C2, C4, C6, C7",0.1µF,4,C_Disc_D5.0mm_W2.5mm_P5.00mm
+C3,470µF 25V,1,CP_Radial_D10.0mm_P5.00mm
+C5,220µF 25V,1,CP_Radial_D8.0mm_P3.50mm
+EARTH,アース,1,PinHeader_1x01_P2.54mm_Vertical
+J1,DC 9-12V,1,BarrelJack_Horizontal
+J2,イヤホン,1,Jack_3.5mm_CUI_SJ1-3523N_Horizontal
+"L1, L2",4.7mH,2,L_Radial_D10.0mm_P5.00mm_Fastron_07P
+"Q3, Q2, Q1",2SC1815,3,TO-92_Inline_Wide
+R1,330Ω,1,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+R2,1kΩ,1,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+R3,47kΩ,1,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+R4,4.7kΩ,1,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+R5,2.7kΩ,1,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+R6,10kΩ,1,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+R7,2.2kΩ,1,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal
+VC1,ポリバリコン 260pF,1,PinHeader_1x02_P2.54mm_Vertical
+VR1,1kΩ,1,Potentiometer_Alps_RK09K_Single_Vertical
