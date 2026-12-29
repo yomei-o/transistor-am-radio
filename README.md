@@ -4,6 +4,7 @@
 
 - 解説（回路図、配線図、部品表、確認手順）: https://yomei-o.github.io/transistor-am-radio/
 - バーアンテナの選び方: https://yomei-o.github.io/transistor-am-radio/antenna.html
+- 段ボール箱で作るアンテナ: https://yomei-o.github.io/transistor-am-radio/antenna_diy.html
 - ずんだもんの原理解説: https://yomei-o.github.io/transistor-am-radio/zunda.html
 - 80×50mm基板のデータ: [pcb/radio](pcb/radio)（`radio_seeed_gerber.zip` が製造用）
 
@@ -31,6 +32,7 @@ python build.py                           # docs/index.html
 python zunda.py                           # docs/zunda.html
 python sim/sim_antenna.py <ngspice_con>   # sim/antenna.json
 python antenna.py                         # docs/antenna.html
+python antenna_diy.py                     # docs/antenna_diy.html
 ```
 
 結線の元データは `circuit.py` です。基板とブレッドボードは、これと一致しないとエラーになります。

@@ -41,6 +41,7 @@ html = f'''<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>AM�
 <ul><li><b>基板に載せる</b>：<a href="{ON[0][1]}">SL-50GT</a>（RPEパーツ、785円）。330µH、260pF用、φ8×50mmで、このラジオの条件と全部合います。トランジスタへ渡す2次巻線も付いているので、まず巻き足さずに試せます。</li>
 <li><b>aitendoでそろえる</b>：<a href="{ON[1][1]}">BT340DA</a>（324円）。基板の枠に収まります。</li>
 <li><b>電波が弱い</b>：<a href="{OFF[1][1]}">BT330DD</a>（385円）。棒が太く長いほど電波を多く拾えます。基板の外に置きます。</li></ul>
+<p>手に入らないときは、<a href="antenna_diy.html">段ボール箱とエナメル線で自作</a>できます。</p>
 <h2>受信範囲を確かめる</h2>
 <div class="tool"><label><input type="radio" name="c" value="260" checked> ポリバリコン 260pF</label><label><input type="radio" name="c" value="160"> 160pF</label>
 <p style="margin:12px 0 0"><label for="l">アンテナの主巻線：<b id="lv"></b></label></p><input id="l" type="range" min="150" max="800" step="10" value="330"><svg id="g" viewBox="0 0 800 92" role="img" aria-label="受信できる周波数の範囲"></svg><p id="msg" aria-live="polite"></p></div>
